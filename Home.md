@@ -4,7 +4,7 @@ Welcome to the odle wiki!
 
 ## Convert Burp to nmap script scan
 ```
-cat burp-scan.xml | ruby bin/odle --burp | gron | grep -i affected | cut -d \" -f4 | cut -d/ -f3 | cut -d' ' -f1 | sort | uniq | xargs printf "nmap -sS -Pn -p 21 --script ftp-anon %s \n"
+cat burp-scan.xml | odle --burp | gron | grep -i affected | cut -d \" -f4 | cut -d/ -f3 | cut -d' ' -f1 | sort | uniq | xargs printf "nmap -sS -Pn -p 21 --script ftp-anon %s \n"
 
 nmap -sS -Pn -p 21 --script ftp-anon apis.google.com 
 nmap -sS -Pn -p 21 --script ftp-anon developer.cdn.mozilla.net 
